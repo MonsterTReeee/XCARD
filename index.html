@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X名片生成器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <span class="title-icon">
+                    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 头部 -->
+                        <circle cx="18" cy="14" r="9" fill="#F4C2A1" stroke="#D4A574" stroke-width="0.5"/>
+                        <!-- 头发 -->
+                        <path d="M 10 8 Q 9 6 11 5 Q 13 4 15 5 Q 17 4 19 5 Q 21 4 23 5 Q 25 6 24 8 Q 23 7 21 8 Q 19 7 18 8 Q 17 7 15 8 Q 13 7 11 8 Z" fill="#8B4513"/>
+                        <!-- 左眼镜框 -->
+                        <rect x="9" y="11" width="7" height="5" rx="1" fill="none" stroke="#000" stroke-width="2"/>
+                        <!-- 右眼镜框 -->
+                        <rect x="20" y="11" width="7" height="5" rx="1" fill="none" stroke="#000" stroke-width="2"/>
+                        <!-- 眼镜横梁 -->
+                        <line x1="16" y1="13" x2="20" y2="13" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+                        <!-- 左眼镜反光 -->
+                        <ellipse cx="11" cy="12.5" rx="2" ry="1.5" fill="#87CEEB" opacity="0.8"/>
+                        <!-- 嘴巴（笑容，露出牙齿） -->
+                        <path d="M 13 18 Q 18 21 23 18" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <line x1="16" y1="18" x2="16" y2="19" stroke="#000" stroke-width="1"/>
+                        <line x1="18" y1="18" x2="18" y2="19" stroke="#000" stroke-width="1"/>
+                        <line x1="20" y1="18" x2="20" y2="19" stroke="#000" stroke-width="1"/>
+                        <!-- 身体（蓝色避难所服装） -->
+                        <rect x="11" y="23" width="14" height="11" rx="2" fill="#4A90E2" stroke="#3A7BC8" stroke-width="0.5"/>
+                        <!-- 黄色垂直条纹 -->
+                        <rect x="17" y="23" width="2.5" height="11" fill="#FFD700"/>
+                    </svg>
+                </span>
+                X名片生成器
+            </h1>
+            <p>输入你的X主页URL，生成专属二维码名片</p>
+        </header>
+
+        <div class="input-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="xUrlInput" 
+                    placeholder="请输入X主页URL，例如：https://x.com/yourusername"
+                    autocomplete="off"
+                >
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">生成名片</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </div>
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+
+        <div id="cardContainer" class="card-container hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="x-logo">𝕏</div>
+                    <h2 id="cardUsername">X名片</h2>
+                </div>
+                
+                <div class="card-content">
+                    <div class="qr-section">
+                        <div id="qrcode" class="qrcode"></div>
+                        <p class="qr-hint">扫描二维码访问</p>
+                    </div>
+                    
+                    <div class="info-section">
+                        <div class="info-item">
+                            <span class="info-label">URL:</span>
+                            <span id="cardUrl" class="info-value"></span>
+                        </div>
+                        <button id="copyUrlBtn" class="copy-btn">复制链接</button>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <button id="downloadBtn" class="download-btn">下载名片</button>
+                    <button id="resetBtn" class="reset-btn">重新生成</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
